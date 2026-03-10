@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>FitTrybe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet"/>
+<style>
+/* ── TOKENS ─────────────────────────────────────── */
+:root {
+  --ink:    #09090b;
+  --ink2:   #111114;
+  --ink3:   #1a1a1f;
+  --ink4:   #222228;
+  --line:   rgba(255,255,255,0.08);
+  --line2:  rgba(255,255,255,0.14);
+  --txt:    #ebebf0;
+  --txt2:   #8888a0;
+  --txt3:   #444452;
+  --blue: #3b82f6;
+  --blue-dim: rgba(59,130,246,0.12);
+  --blue-bdr: rgba(59,130,246,0.28);
+  --lime:   #c8f135;
+  --lime-dim: rgba(200,241,53,0.10);
+  --white:  #ffffff;
+  --fh: 'Bebas Neue', sans-serif;
+  --fb: 'Barlow', sans-serif;
+  --px: clamp(20px,6vw,88px);
+  --mw: 1140px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--fb);background:var(--ink);color:var(--txt);-webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.6}
+a{text-decoration:none;color:inherit}
+img{display:block}
+
+/* ── DIAGONAL TEXTURE ───────────────────────────── */
+.tex {
+  background-image: repeating-linear-gradient(
+    -55deg,
+    rgba(255,255,255,0.015) 0px,
+    rgba(255,255,255,0.015) 1px,
+    transparent 1px,
+    transparent 18px
+  );
+}
+
+/* ── NAV ────────────────────────────────────────── */
+nav {
+  position:fixed;inset:0 0 auto 0;z-index:300;
+  height:64px;display:flex;align-items:center;gap:24px;
+  padding:0 var(--px);
+  background:rgba(9,9,11,.88);backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--line);
+}
+.logo {
+  font-family:var(--fh);font-size:1.8rem;letter-spacing:.04em;
+  color:var(--white);margin-right:auto;line-height:1;
+}
+.logo span{color:var(--blue)}
+.nav-link{font-size:.85rem;font-weight:600;color:var(--txt2);padding:6px 12px;border-radius:7px;transition:color .15s,background .15s;text-transform:uppercase;letter-spacing:.06em}
+.nav-link:hover{color:var(--txt);background:rgba(255,255,255,.06)}
+.nav-cta{font-size:.85rem;font-weight:700;background:var(--blue);color:#fff;padding:9px 20px;border-radius:9px;text-transform:uppercase;letter-spacing:.06em;transition:opacity .15s,transform .12s}
+.nav-cta:hover{opacity:.88;transform:translateY(-1px)}
+
+/* ── HERO ───────────────────────────────────────── */
+.hero {
+  position:relative;min-height:100vh;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  overflow:hidden;
+}
+.hero-left {
+  position:relative;z-index:2;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:120px clamp(20px,5vw,72px) 80px clamp(20px,6vw,88px);
+  background:var(--ink);
+}
+.hero-left::before {
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 0% 60%,rgba(59,130,246,.11) 0%,transparent 60%);
+  pointer-events:none;
+}
+.hero-right {
+  position:relative;overflow:hidden;
+}
+.hero-right img {
+  width:100%;height:100%;object-fit:cover;object-position:center top;
+  display:block;
+  filter:brightness(.68) contrast(1.1) saturate(.8);
+}
+.hero-right::before {
+  content:'';position:absolute;inset:0;z-index:1;
+  background:linear-gradient(to right,var(--ink) 0%,transparent 28%),
+             linear-gradient(to top,rgba(9,9,11,.65) 0%,transparent 45%);
+}
+.hero-right::after {
+  content:'';position:absolute;top:12%;bottom:12%;left:0;width:3px;z-index:2;
+  background:linear-gradient(to bottom,transparent,var(--blue),transparent);
+}
+.hero-img-label {
+  position:absolute;bottom:28px;right:24px;z-index:3;
+  display:flex;align-items:center;gap:7px;
+  font-size:.68rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;
+  color:rgba(255,255,255,.38);
+}
+.hero-img-label::before{content:'';width:18px;height:1px;background:rgba(255,255,255,.25)}
+.hero-inner{position:relative;z-index:2;display:flex;flex-direction:column;gap:22px;max-width:520px}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);width:fit-content}
+.eyebrow-dot{width:7px;height:7px;background:var(--blue);border-radius:50%;animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
+
+.hero-heading{font-family:var(--fh);font-size:clamp(56px,9vw,110px);line-height:.95;letter-spacing:.02em;color:var(--white)}
+.hero-heading em{font-style:normal;color:var(--blue);-webkit-text-stroke:0px}
+.hero-heading .outline{color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.18)}
+
+.hero-body{font-size:1.05rem;color:var(--txt2);line-height:1.75;max-width:480px}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff;font-family:var(--fb);font-size:.9rem;font-weight:700;padding:13px 26px;border-radius:10px;text-transform:uppercase;letter-spacing:.06em;transition:opacity .15s,transform .12s}
+.btn-primary:hover{opacity:.88;transform:translateY(-1px)}
+.btn-primary svg{flex-shrink:0}
+.btn-ghost{display:inline-flex;align-items:center;gap:7px;color:var(--txt2);font-family:var(--fb);font-size:.9rem;font-weight:600;padding:13px 20px;border-radius:10px;border:1px solid var(--line);text-transform:uppercase;letter-spacing:.06em;transition:border-color .15s,color .15s}
+.btn-ghost:hover{border-color:var(--line2);color:var(--txt)}
+.btn-lg{padding:15px 34px;font-size:.95rem}
+
+.hero-chips{display:flex;flex-wrap:wrap;gap:9px;padding-top:6px}
+.chip{display:inline-flex;align-items:center;gap:7px;font-size:.8rem;font-weight:600;color:var(--txt2);background:var(--ink3);border:1px solid var(--line);padding:7px 14px;border-radius:8px}
+.chip svg{opacity:.7;flex-shrink:0}
+.chip-hot{color:var(--blue);background:var(--blue-dim);border-color:var(--blue-bdr)}
+
+/* ── PROOF BAR ──────────────────────────────────── */
+.proof-bar{display:flex;align-items:stretch;flex-wrap:wrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--ink2)}
+.proof-item{flex:1;min-width:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:22px 20px;text-align:center;border-right:1px solid var(--line)}
+.proof-item:last-child{border-right:none}
+.proof-icon{color:var(--blue);margin-bottom:4px;opacity:.9}
+.proof-val{font-family:var(--fh);font-size:1.6rem;letter-spacing:.04em;color:var(--white);line-height:1}
+.proof-label{font-size:.72rem;font-weight:600;color:var(--txt2);text-transform:uppercase;letter-spacing:.1em}
+
+/* ── SECTION SHARED ─────────────────────────────── */
+.sec{padding:100px var(--px)}
+.sec-alt{background:var(--ink2)}
+.sec-head{max-width:var(--mw);margin:0 auto 56px;display:flex;flex-direction:column;gap:10px}
+.sec-eyebrow{font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
+.sec-title{font-family:var(--fh);font-size:clamp(30px,5vw,54px);letter-spacing:.02em;color:var(--white);line-height:1.05}
+.sec-sub{font-size:.95rem;color:var(--txt2);max-width:500px}
+
+/* ── FEATURES ───────────────────────────────────── */
+.feature-list{max-width:var(--mw);margin:0 auto;display:flex;flex-direction:column}
+.feat{display:flex;align-items:center;gap:28px;padding:24px 16px;border-top:1px solid var(--line);border-radius:6px;cursor:default;transition:background .18s,padding .18s}
+.feat:last-child{border-bottom:1px solid var(--line)}
+.feat:hover{background:rgba(59,130,246,.04);padding-left:24px}
+.feat:hover .feat-arrow{color:var(--blue);transform:translateX(5px)}
+.feat:hover .feat-icon-wrap{border-color:var(--blue-bdr);background:var(--blue-dim)}
+.feat:hover .feat-icon-wrap svg{color:var(--blue)}
+
+.feat-icon-wrap{
+  width:46px;height:46px;flex-shrink:0;border-radius:10px;
+  background:var(--ink4);border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;
+  transition:background .18s,border-color .18s;
+}
+.feat-icon-wrap svg{color:var(--txt3);transition:color .18s}
+.feat-num{font-family:var(--fh);font-size:.85rem;color:var(--txt3);min-width:24px;flex-shrink:0;letter-spacing:.04em}
+.feat-body{flex:1;display:flex;align-items:baseline;gap:20px;flex-wrap:wrap}
+.feat-title{font-family:var(--fh);font-size:1.25rem;letter-spacing:.03em;color:var(--white);min-width:190px}
+.feat-desc{font-size:.9rem;color:var(--txt2);flex:1;max-width:460px;line-height:1.65}
+.feat-arrow{font-size:1rem;color:var(--txt3);flex-shrink:0;transition:color .18s,transform .18s}
+
+/* ── PROFILE PREVIEW ────────────────────────────── */
+.profile-card{max-width:700px;margin:0 auto;background:var(--ink3);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.card-top{display:flex;align-items:center;gap:14px;padding:22px 26px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.avatar{width:46px;height:46px;border-radius:10px;background:var(--blue);color:#fff;font-family:var(--fh);font-size:1.1rem;letter-spacing:.04em;display:flex;align-items:center;justify-content:center;flex-shrink:0;position:relative}
+.avatar-dot{position:absolute;bottom:-2px;right:-2px;width:10px;height:10px;background:#34d171;border-radius:50%;border:2px solid var(--ink3)}
+.card-name{font-size:.95rem;font-weight:700;color:var(--white)}
+.card-meta{font-size:.78rem;color:var(--txt2);margin-top:1px;display:flex;align-items:center;gap:6px}
+.card-meta svg{color:var(--txt3);flex-shrink:0}
+.streak-badge{margin-left:auto;font-size:.78rem;font-weight:700;color:#f4a832;background:rgba(244,168,50,.10);border:1px solid rgba(244,168,50,.24);padding:5px 13px;border-radius:100px;display:flex;align-items:center;gap:5px}
+.card-stats{padding:22px 26px;display:flex;flex-direction:column;gap:18px}
+.card-stats-label{font-size:.68rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--txt3);margin-bottom:2px;display:flex;align-items:center;gap:6px}
+.card-stats-label svg{color:var(--txt3)}
+
+.stat-row{display:flex;flex-direction:column;gap:7px}
+.stat-meta{display:flex;justify-content:space-between;align-items:center}
+.stat-name{font-size:.875rem;font-weight:600;color:var(--txt);display:flex;align-items:center;gap:7px}
+.stat-name svg{color:var(--txt3);flex-shrink:0}
+.stat-nums{display:flex;align-items:center;gap:6px;font-size:.82rem}
+.stat-cur{font-weight:700;color:var(--lime)}
+.stat-unit{font-weight:400;color:var(--txt2)}
+.stat-sep{color:var(--txt3);font-size:.72rem}
+.stat-gl{color:var(--txt2)}
+.stat-track{height:5px;background:rgba(255,255,255,.07);border-radius:100px;overflow:hidden}
+.stat-fill{height:100%;background:linear-gradient(90deg,var(--lime),#a2c820);border-radius:100px;transition:width 1.1s cubic-bezier(.16,1,.3,1)}
+.stat-pct{font-size:.7rem;color:var(--txt3);text-align:right}
+
+.card-summary{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.sum-cell{padding:18px 16px;text-align:center;border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:4px}
+.sum-cell:last-child{border-right:none}
+.sum-icon{color:var(--txt3)}
+.sum-val{font-family:var(--fh);font-size:1.5rem;letter-spacing:.03em;color:var(--white);line-height:1}
+.sum-key{font-size:.68rem;color:var(--txt2);text-transform:uppercase;letter-spacing:.09em}
+
+/* ── STAT SHEET ─────────────────────────────────── */
+.ss-grid{max-width:var(--mw);margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ss-card{background:var(--ink3);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.ss-card--full{grid-column:1/3}
+.ss-hdr{display:flex;align-items:center;gap:10px;padding:16px 22px;border-bottom:1px solid var(--line)}
+.ss-hdr-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:var(--blue-dim);flex-shrink:0}
+.ss-hdr-icon svg{color:var(--blue)}
+.ss-hdr-icon--green{background:rgba(52,209,113,.12)}
+.ss-hdr-icon--green svg{color:#34d171}
+.ss-hdr-icon--blue{background:rgba(99,162,255,.12)}
+.ss-hdr-icon--blue svg{color:#63a2ff}
+.ss-title{font-family:var(--fh);font-size:1rem;letter-spacing:.04em;color:var(--white);flex:1}
+.ss-badge{font-size:.68rem;font-weight:700;color:var(--txt2);background:rgba(255,255,255,.06);border:1px solid var(--line);padding:3px 10px;border-radius:100px;letter-spacing:.04em}
+.ss-badge--amber{color:#f4a832;background:rgba(244,168,50,.10);border-color:rgba(244,168,50,.24)}
+
+/* lifts table */
+.tbl{padding:6px 0}
+.tbl-head{display:grid;grid-template-columns:2fr 1.1fr .65fr 1fr;padding:6px 22px 10px;font-size:.67rem;font-weight:700;color:var(--txt3);letter-spacing:.12em;text-transform:uppercase}
+.tbl-row{display:grid;grid-template-columns:2fr 1.1fr .65fr 1fr;align-items:center;padding:11px 22px;border-top:1px solid var(--line);transition:background .14s}
+.tbl-row:hover{background:rgba(255,255,255,.025)}
+.tbl-exercise{display:flex;align-items:center;gap:9px;font-size:.875rem;font-weight:600;color:var(--txt)}
+.tbl-exercise svg{color:var(--txt3);flex-shrink:0}
+.tbl-wt{font-size:.875rem;font-weight:700;color:var(--lime)}
+.tbl-unit{font-size:.75rem;font-weight:400;color:var(--txt2)}
+.tbl-reps{font-size:.875rem;color:var(--txt2)}
+.tag{display:inline-flex;align-items:center;gap:4px;font-size:.67rem;font-weight:700;padding:3px 9px;border-radius:100px;letter-spacing:.05em;width:fit-content}
+.tag--upper{color:#7eb8f7;background:rgba(126,184,247,.10);border:1px solid rgba(126,184,247,.2)}
+.tag--lower{color:#b09af5;background:rgba(176,154,245,.10);border:1px solid rgba(176,154,245,.2)}
+.tag svg{flex-shrink:0}
+
+/* goals */
+.goals-list{padding:18px 22px;display:flex;flex-direction:column;gap:20px;flex:1}
+.goal-row{display:flex;flex-direction:column;gap:8px}
+.goal-meta{display:flex;justify-content:space-between;align-items:flex-end}
+.goal-left{display:flex;flex-direction:column;gap:3px}
+.goal-name{font-size:.875rem;font-weight:600;color:var(--txt);display:flex;align-items:center;gap:7px}
+.goal-name svg{color:var(--txt3)}
+.goal-target{font-size:.8rem;font-weight:700;color:var(--blue)}
+.goal-right{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.goal-cur{font-size:.75rem;color:var(--txt2)}
+.goal-pct{font-size:.82rem;font-weight:700;color:var(--txt)}
+.goal-track{height:6px;background:rgba(255,255,255,.07);border-radius:100px;overflow:hidden}
+.goal-fill{height:100%;background:linear-gradient(90deg,var(--blue),#60a5fa);border-radius:100px;transition:width 1.1s cubic-bezier(.16,1,.3,1)}
+.goals-footer{padding:13px 22px;border-top:1px solid var(--line);margin-top:auto;display:flex;align-items:center;gap:7px;font-size:.78rem;color:var(--txt3)}
+.goals-footer svg{flex-shrink:0;color:var(--txt3)}
+
+/* quick stats */
+.quick-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.quick-cell{padding:22px 20px;border-right:1px solid var(--line);text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.quick-cell:last-child{border-right:none}
+.quick-icon{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;background:var(--ink4)}
+.quick-icon svg{color:var(--txt2)}
+.quick-icon--lime{background:var(--lime-dim)}
+.quick-icon--lime svg{color:var(--lime)}
+.quick-val{font-family:var(--fh);font-size:1.75rem;letter-spacing:.03em;color:var(--white);line-height:1}
+.quick-key{font-size:.68rem;color:var(--txt2);text-transform:uppercase;letter-spacing:.1em}
+
+/* ── CTA ────────────────────────────────────────── */
+.cta-sec{position:relative;padding:120px var(--px);text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px;border-top:1px solid var(--line);overflow:hidden}
+.cta-sec::before{content:'';position:absolute;bottom:-180px;left:50%;transform:translateX(-50%);width:900px;height:600px;background:radial-gradient(ellipse at 50% 80%,rgba(59,130,246,.09) 0%,transparent 65%);pointer-events:none}
+.cta-eyebrow{font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--blue)}
+.cta-heading{font-family:var(--fh);font-size:clamp(44px,7vw,80px);letter-spacing:.03em;color:var(--white);line-height:1}
+.cta-sub{font-size:.95rem;color:var(--txt2);margin-bottom:6px}
+
+/* ── FOOTER ─────────────────────────────────────── */
+footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:26px var(--px);border-top:1px solid var(--line)}
+.footer-copy{font-size:.78rem;color:var(--txt3)}
+.footer-links{display:flex;gap:20px}
+.footer-links a{font-size:.78rem;color:var(--txt3);transition:color .15s}
+.footer-links a:hover{color:var(--txt2)}
+
+/* ── ABOUT ──────────────────────────────────────── */
+.about {
+  padding: 0;
+  border-top: 1px solid var(--line);
+  background: var(--ink2);
+  overflow: hidden;
+}
+
+.about-inner {
+  max-width: var(--mw);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1.45fr;
+  min-height: 560px;
+}
+
+/* left sticky column */
+.about-left {
+  position: relative;
+  padding: 80px clamp(20px,4vw,64px) 80px var(--px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 24px;
+  border-right: 1px solid var(--line);
+}
+
+/* subtle blue glow on left */
+.about-left::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 0% 50%, rgba(59,130,246,0.08) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.about-heading {
+  font-family: var(--fh);
+  font-size: clamp(42px, 5.5vw, 72px);
+  line-height: 1.0;
+  letter-spacing: .03em;
+  color: var(--white);
+}
+.about-heading span {
+  color: var(--blue);
+}
+
+.about-rule {
+  width: 48px;
+  height: 3px;
+  background: var(--blue);
+  border-radius: 2px;
+}
+
+.about-credit {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: .82rem;
+  font-weight: 600;
+  color: var(--txt2);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.about-credit svg { color: var(--blue); flex-shrink: 0; }
+
+/* right content column */
+.about-right {
+  padding: 80px clamp(20px,4vw,64px) 80px clamp(20px,4vw,56px);
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  justify-content: center;
+}
+
+.about-pull {
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
+  font-weight: 600;
+  color: var(--txt);
+  line-height: 1.65;
+  border-left: 3px solid var(--blue);
+  padding-left: 20px;
+}
+
+.about-body {
+  font-size: .975rem;
+  color: var(--txt2);
+  line-height: 1.8;
+}
+
+/* pillars */
+.about-pillars {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 8px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.about-pillar {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.pillar-icon {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 9px;
+  background: var(--blue-dim);
+  border: 1px solid var(--blue-bdr);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+}
+.pillar-icon svg { color: var(--blue); }
+
+.pillar-title {
+  font-size: .9rem;
+  font-weight: 700;
+  color: var(--txt);
+  margin-bottom: 2px;
+}
+.pillar-desc {
+  font-size: .82rem;
+  color: var(--txt2);
+  line-height: 1.55;
+}
+
+/* ── RESPONSIVE ─────────────────────────────────── */
+@media(max-width:800px){
+  .hero{grid-template-columns:1fr;grid-template-rows:auto 320px}
+  .hero-left{padding:110px 20px 56px}
+  .hero-right::before{background:linear-gradient(to bottom,var(--ink) 0%,transparent 30%),linear-gradient(to top,rgba(9,9,11,.7) 0%,transparent 40%)}
+  .hero-right::after{display:none}
+  .sec{padding:72px 20px}
+  nav .nav-link{display:none}
+  .proof-item{min-width:50%}
+  .ss-grid{grid-template-columns:1fr}
+  .ss-card--full{grid-column:1/2}
+  .quick-grid{grid-template-columns:repeat(2,1fr)}
+  .quick-cell:nth-child(2){border-right:none}
+  .quick-cell:nth-child(1),.quick-cell:nth-child(2){border-bottom:1px solid var(--line)}
+  .card-summary{grid-template-columns:1fr}
+  .sum-cell{border-right:none;border-bottom:1px solid var(--line)}
+  .sum-cell:last-child{border-bottom:none}
+  .about-inner{grid-template-columns:1fr}
+  .about-left{border-right:none;border-bottom:1px solid var(--line);padding:56px 20px 48px}
+  .about-right{padding:48px 20px 64px}
+}
+@media(max-width:560px){
+  .tbl-head,.tbl-row{grid-template-columns:1.8fr 1fr .6fr}
+  .tbl-head span:last-child,.tbl-row .tag{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">FIT<span>TRYBE</span></a>
+  <a href="#features" class="nav-link">Features</a>
+  <a href="#preview" class="nav-link">Preview</a>
+  <a href="#statsheet" class="nav-link">Stat Sheet</a>
+  <a href="#statsheet" class="nav-cta">Get Started</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero tex">
+  <!-- LEFT: text -->
+  <div class="hero-left">
+    <div class="hero-inner">
+      <div class="hero-eyebrow">
+        <span class="eyebrow-dot"></span>
+        Built for serious lifters
+      </div>
+
+      <h1 class="hero-heading">
+        TRAIN<br>
+        HARDER.<br>
+        <span class="outline">TRACK</span> <em>ALL</em>.
+      </h1>
+
+      <p class="hero-body">
+        FitTrybe is the training companion built for gym lifters. Log every workout, record your best lifts, set goals, and watch your strength compound over time.
+      </p>
+
+      <div class="hero-ctas">
+        <a href="#statsheet" class="btn-primary">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1v14M1 8h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          Start Tracking
+        </a>
+        <a href="#features" class="btn-ghost">See Features</a>
+      </div>
+
+      <div class="hero-chips">
+        <span class="chip chip-hot">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M8 1C6 4 3 5 3 8.5a5 5 0 0010 0C13 5 10 4 8 1z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          8-week streak
+        </span>
+        <span class="chip">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M2 12l4-4 3 3 5-7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          405 lb Deadlift PR
+        </span>
+        <span class="chip">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.5"/><path d="M8 5v3.5l2.5 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          148 sessions logged
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT: image -->
+  <div class="hero-right">
+    <img
+      src="https://images.pexels.com/photos/1229356/pexels-photo-1229356.jpeg?auto=compress&cs=tinysrgb&w=900&h=1200&fit=crop"
+      alt="Athlete training in gym"
+      loading="eager"
+    />
+    <span class="hero-img-label">Train like you mean it</span>
+  </div>
+</section>
+
+<!-- PROOF BAR -->
+<div class="proof-bar">
+  <div class="proof-item">
+    <svg class="proof-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2C9 7 4 8 4 13a8 8 0 0016 0c0-5-5-6-8-11z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+    <span class="proof-val">148</span>
+    <span class="proof-label">Sessions Logged</span>
+  </div>
+  <div class="proof-item">
+    <svg class="proof-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+    <span class="proof-val">12</span>
+    <span class="proof-label">PRs This Year</span>
+  </div>
+  <div class="proof-item">
+    <svg class="proof-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M22 11.5A10 10 0 112 11.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+    <span class="proof-val">8 wks</span>
+    <span class="proof-label">Best Streak</span>
+  </div>
+  <div class="proof-item">
+    <svg class="proof-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v5l2.5 2.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+    <span class="proof-val">3</span>
+    <span class="proof-label">Active Goals</span>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section class="sec sec-alt tex" id="features">
+  <div class="sec-head">
+    <p class="sec-eyebrow">What you get</p>
+    <h2 class="sec-title">EVERYTHING A LIFTER NEEDS.</h2>
+    <p class="sec-sub">Five focused tools built around how serious gym lifters actually train.</p>
+  </div>
+  <div class="feature-list" style="max-width:var(--mw);margin:0 auto">
+
+    <div class="feat">
+      <div class="feat-icon-wrap">
+        <!-- Trophy / PR icon -->
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M8 21h8M12 17v4M5 3H3v5a4 4 0 004 4M19 3h2v5a4 4 0 01-4 4M7 3h10v6a5 5 0 01-10 0V3z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <span class="feat-num">01</span>
+      <div class="feat-body">
+        <h3 class="feat-title">TRACK BEST LIFTS</h3>
+        <p class="feat-desc">Log your all-time PRs for every exercise. Every rep toward a new record is counted.</p>
+      </div>
+      <div class="feat-arrow">→</div>
+    </div>
+
+    <div class="feat">
+      <div class="feat-icon-wrap">
+        <!-- Clipboard / log icon -->
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="5" y="3" width="14" height="18" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M9 3v2h6V3M9 12h6M9 16h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </div>
+      <span class="feat-num">02</span>
+      <div class="feat-body">
+        <h3 class="feat-title">LOG WORKOUTS</h3>
+        <p class="feat-desc">Record sets, reps, and weight for every session. Your complete training history, always accessible.</p>
+      </div>
+      <div class="feat-arrow">→</div>
+    </div>
+
+    <div class="feat">
+      <div class="feat-icon-wrap">
+        <!-- Target icon -->
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="5.5" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>
+      </div>
+      <span class="feat-num">03</span>
+      <div class="feat-body">
+        <h3 class="feat-title">SET LIFT GOALS</h3>
+        <p class="feat-desc">Define target weights for your key lifts. Stay locked in on what you're chasing.</p>
+      </div>
+      <div class="feat-arrow">→</div>
+    </div>
+
+    <div class="feat">
+      <div class="feat-icon-wrap">
+        <!-- ID card / stat sheet icon -->
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.7"/><circle cx="8.5" cy="11" r="2.5" stroke="currentColor" stroke-width="1.5"/><path d="M14 10h4M14 13h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </div>
+      <span class="feat-num">04</span>
+      <div class="feat-body">
+        <h3 class="feat-title">PERSONAL STAT SHEET</h3>
+        <p class="feat-desc">Your own athlete profile — lifetime volume, top lifts, and consistency at a glance.</p>
+      </div>
+      <div class="feat-arrow">→</div>
+    </div>
+
+    <div class="feat">
+      <div class="feat-icon-wrap">
+        <!-- Chart / progress icon -->
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 17l5-5 4 4 6-8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 21h18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </div>
+      <span class="feat-num">05</span>
+      <div class="feat-body">
+        <h3 class="feat-title">MONITOR PROGRESS</h3>
+        <p class="feat-desc">Visualize strength gains over weeks and months. See proof that the work is paying off.</p>
+      </div>
+      <div class="feat-arrow">→</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROFILE PREVIEW -->
+<section class="sec" id="preview">
+  <div class="sec-head">
+    <p class="sec-eyebrow">Athlete profile</p>
+    <h2 class="sec-title">YOUR PERSONAL STAT SHEET.</h2>
+  </div>
+  <div class="profile-card">
+    <div class="card-top">
+      <div class="avatar">
+        DS
+        <div class="avatar-dot"></div>
+      </div>
+      <div>
+        <p class="card-name">Darrien Schleifer</p>
+        <p class="card-meta">
+          <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="12" height="12" rx="3" stroke="currentColor" stroke-width="1.5"/><path d="M5 8l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          2 years lifting · 148 sessions logged
+        </p>
+      </div>
+      <div class="streak-badge">
+        <svg width="11" height="11" viewBox="0 0 16 16" fill="none"><path d="M8 1C6 4 3 5 3 8.5a5 5 0 0010 0C13 5 10 4 8 1z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        8-week streak
+      </div>
+    </div>
+
+    <div class="card-stats">
+      <p class="card-stats-label">
+        <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M2 12l4-4 3 3 5-7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Lift Progress
+      </p>
+
+      <div class="stat-row">
+        <div class="stat-meta">
+          <span class="stat-name">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><rect x="1" y="6" width="3" height="4" rx="1" fill="currentColor"/><rect x="4" y="5" width="2" height="6" rx="1" fill="currentColor"/><rect x="6" y="7" width="4" height="2" fill="currentColor"/><rect x="10" y="5" width="2" height="6" rx="1" fill="currentColor"/><rect x="12" y="6" width="3" height="4" rx="1" fill="currentColor"/></svg>
+            Bench Press
+          </span>
+          <div class="stat-nums"><span class="stat-cur">225<span class="stat-unit"> lbs</span></span><span class="stat-sep">→</span><span class="stat-gl">275<span class="stat-unit"> lbs</span></span></div>
+        </div>
+        <div class="stat-track"><div class="stat-fill" style="width:82%"></div></div>
+        <span class="stat-pct">82% to goal</span>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-meta">
+          <span class="stat-name">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><rect x="1" y="6" width="3" height="4" rx="1" fill="currentColor"/><rect x="4" y="5" width="2" height="6" rx="1" fill="currentColor"/><rect x="6" y="7" width="4" height="2" fill="currentColor"/><rect x="10" y="5" width="2" height="6" rx="1" fill="currentColor"/><rect x="12" y="6" width="3" height="4" rx="1" fill="currentColor"/></svg>
+            Squat
+          </span>
+          <div class="stat-nums"><span class="stat-cur">315<span class="stat-unit"> lbs</span></span><span class="stat-sep">→</span><span class="stat-gl">405<span class="stat-unit"> lbs</span></span></div>
+        </div>
+        <div class="stat-track"><div class="stat-fill" style="width:78%"></div></div>
+        <span class="stat-pct">78% to goal</span>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-meta">
+          <span class="stat-name">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><rect x="1" y="6" width="3" height="4" rx="1" fill="currentColor"/><rect x="4" y="5" width="2" height="6" rx="1" fill="currentColor"/><rect x="6" y="7" width="4" height="2" fill="currentColor"/><rect x="10" y="5" width="2" height="6" rx="1" fill="currentColor"/><rect x="12" y="6" width="3" height="4" rx="1" fill="currentColor"/></svg>
+            Deadlift
+          </span>
+          <div class="stat-nums"><span class="stat-cur">405<span class="stat-unit"> lbs</span></span><span class="stat-sep">→</span><span class="stat-gl">500<span class="stat-unit"> lbs</span></span></div>
+        </div>
+        <div class="stat-track"><div class="stat-fill" style="width:81%"></div></div>
+        <span class="stat-pct">81% to goal</span>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-meta">
+          <span class="stat-name">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><rect x="1" y="6" width="3" height="4" rx="1" fill="currentColor"/><rect x="4" y="5" width="2" height="6" rx="1" fill="currentColor"/><rect x="6" y="7" width="4" height="2" fill="currentColor"/><rect x="10" y="5" width="2" height="6" rx="1" fill="currentColor"/><rect x="12" y="6" width="3" height="4" rx="1" fill="currentColor"/></svg>
+            OHP
+          </span>
+          <div class="stat-nums"><span class="stat-cur">145<span class="stat-unit"> lbs</span></span><span class="stat-sep">→</span><span class="stat-gl">185<span class="stat-unit"> lbs</span></span></div>
+        </div>
+        <div class="stat-track"><div class="stat-fill" style="width:78%"></div></div>
+        <span class="stat-pct">78% to goal</span>
+      </div>
+    </div>
+
+    <div class="card-summary">
+      <div class="sum-cell">
+        <svg class="sum-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="1" y="6" width="3" height="4" rx="1" fill="currentColor"/><rect x="4" y="5" width="2" height="6" rx="1" fill="currentColor"/><rect x="6" y="7" width="4" height="2" fill="currentColor"/><rect x="10" y="5" width="2" height="6" rx="1" fill="currentColor"/><rect x="12" y="6" width="3" height="4" rx="1" fill="currentColor"/></svg>
+        <p class="sum-val">12,400</p><p class="sum-key">lbs this week</p>
+      </div>
+      <div class="sum-cell">
+        <svg class="sum-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.4"/><path d="M5 5h6M5 8h6M5 11h3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        <p class="sum-val">4 / 4</p><p class="sum-key">sessions hit</p>
+      </div>
+      <div class="sum-cell">
+        <svg class="sum-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1l1.8 5.5H15l-4.6 3.4 1.7 5.3L8 12l-4.1 3.2 1.7-5.3L1 6.5h5.2z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+        <p class="sum-val">3</p><p class="sum-key">PRs this month</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STAT SHEET DASHBOARD -->
+<section class="sec sec-alt tex" id="statsheet">
+  <div class="sec-head">
+    <p class="sec-eyebrow">Dashboard preview</p>
+    <h2 class="sec-title">SEE YOUR STAT SHEET IN ACTION.</h2>
+    <p class="sec-sub">Every lift logged. Every goal tracked. All in one place.</p>
+  </div>
+
+  <div class="ss-grid">
+    <!-- Best Lifts -->
+    <div class="ss-card">
+      <div class="ss-hdr">
+        <div class="ss-hdr-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M8 21h8M12 17v4M5 3H3v5a4 4 0 004 4M19 3h2v5a4 4 0 01-4 4M7 3h10v6a5 5 0 01-10 0V3z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <span class="ss-title">BEST LIFTS</span>
+        <span class="ss-badge">4 exercises</span>
+      </div>
+      <div class="tbl">
+        <div class="tbl-head"><span>Exercise</span><span>Weight</span><span>Reps</span><span>Group</span></div>
+        <div class="tbl-row">
+          <span class="tbl-exercise">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><rect x="1" y="6" width="3" height="4" rx="1" fill="currentColor"/><rect x="4" y="5" width="2" height="6" rx="1" fill="currentColor"/><rect x="6" y="7" width="4" height="2" fill="currentColor"/><rect x="10" y="5" width="2" height="6" rx="1" fill="currentColor"/><rect x="12" y="6" width="3" height="4" rx="1" fill="currentColor"/></svg>
+            Bench Press
+          </span>
+          <span class="tbl-wt">205 <span class="tbl-unit">lbs</span></span>
+          <span class="tbl-reps">× 5</span>
+          <span class="tag tag--upper">Upper</span>
+        </div>
+        <div class="tbl-row">
+          <span class="tbl-exercise">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><rect x="1" y="6" width="3" height="4" rx="1" fill="currentColor"/><rect x="4" y="5" width="2" height="6" rx="1" fill="currentColor"/><rect x="6" y="7" width="4" height="2" fill="currentColor"/><rect x="10" y="5" width="2" height="6" rx="1" fill="currentColor"/><rect x="12" y="6" width="3" height="4" rx="1" fill="currentColor"/></svg>
+            Squat
+          </span>
+          <span class="tbl-wt">275 <span class="tbl-unit">lbs</span></span>
+          <span class="tbl-reps">× 5</span>
+          <span class="tag tag--lower">Lower</span>
+        </div>
+        <div class="tbl-row">
+          <span class="tbl-exercise">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><rect x="1" y="6" width="3" height="4" rx="1" fill="currentColor"/><rect x="4" y="5" width="2" height="6" rx="1" fill="currentColor"/><rect x="6" y="7" width="4" height="2" fill="currentColor"/><rect x="10" y="5" width="2" height="6" rx="1" fill="currentColor"/><rect x="12" y="6" width="3" height="4" rx="1" fill="currentColor"/></svg>
+            Deadlift
+          </span>
+          <span class="tbl-wt">365 <span class="tbl-unit">lbs</span></span>
+          <span class="tbl-reps">× 3</span>
+          <span class="tag tag--lower">Lower</span>
+        </div>
+        <div class="tbl-row">
+          <span class="tbl-exercise">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><rect x="1" y="6" width="3" height="4" rx="1" fill="currentColor"/><rect x="4" y="5" width="2" height="6" rx="1" fill="currentColor"/><rect x="6" y="7" width="4" height="2" fill="currentColor"/><rect x="10" y="5" width="2" height="6" rx="1" fill="currentColor"/><rect x="12" y="6" width="3" height="4" rx="1" fill="currentColor"/></svg>
+            Tricep Pushdown
+          </span>
+          <span class="tbl-wt">80 <span class="tbl-unit">lbs</span></span>
+          <span class="tbl-reps">× 10</span>
+          <span class="tag tag--upper">Upper</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Goals -->
+    <div class="ss-card">
+      <div class="ss-hdr">
+        <div class="ss-hdr-icon ss-hdr-icon--green">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>
+        </div>
+        <span class="ss-title">ACTIVE GOALS</span>
+        <span class="ss-badge ss-badge--amber">2 in progress</span>
+      </div>
+      <div class="goals-list">
+        <div class="goal-row">
+          <div class="goal-meta">
+            <div class="goal-left">
+              <span class="goal-name">
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><rect x="1" y="6" width="3" height="4" rx="1" fill="currentColor"/><rect x="4" y="5" width="2" height="6" rx="1" fill="currentColor"/><rect x="6" y="7" width="4" height="2" fill="currentColor"/><rect x="10" y="5" width="2" height="6" rx="1" fill="currentColor"/><rect x="12" y="6" width="3" height="4" rx="1" fill="currentColor"/></svg>
+                Bench Press
+              </span>
+              <span class="goal-target">225 lbs × 1 rep</span>
+            </div>
+            <div class="goal-right">
+              <span class="goal-cur">205 lbs now</span>
+              <span class="goal-pct">91%</span>
+            </div>
+          </div>
+          <div class="goal-track"><div class="goal-fill" style="width:91%"></div></div>
+        </div>
+        <div class="goal-row">
+          <div class="goal-meta">
+            <div class="goal-left">
+              <span class="goal-name">
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><rect x="1" y="6" width="3" height="4" rx="1" fill="currentColor"/><rect x="4" y="5" width="2" height="6" rx="1" fill="currentColor"/><rect x="6" y="7" width="4" height="2" fill="currentColor"/><rect x="10" y="5" width="2" height="6" rx="1" fill="currentColor"/><rect x="12" y="6" width="3" height="4" rx="1" fill="currentColor"/></svg>
+                Squat
+              </span>
+              <span class="goal-target">315 lbs × 1 rep</span>
+            </div>
+            <div class="goal-right">
+              <span class="goal-cur">275 lbs now</span>
+              <span class="goal-pct">87%</span>
+            </div>
+          </div>
+          <div class="goal-track"><div class="goal-fill" style="width:87%"></div></div>
+        </div>
+      </div>
+      <div class="goals-footer">
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M8 5v3h2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        Keep adding sessions to close the gap.
+      </div>
+    </div>
+
+    <!-- This Week quick stats -->
+    <div class="ss-card ss-card--full">
+      <div class="ss-hdr">
+        <div class="ss-hdr-icon ss-hdr-icon--blue">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M16 2v4M8 2v4M3 10h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </div>
+        <span class="ss-title">THIS WEEK</span>
+      </div>
+      <div class="quick-grid">
+        <div class="quick-cell">
+          <div class="quick-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M16 2v4M8 2v4M3 10h18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </div>
+          <p class="quick-val">4</p><p class="quick-key">Sessions</p>
+        </div>
+        <div class="quick-cell">
+          <div class="quick-icon">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="1" y="6" width="3" height="4" rx="1" fill="currentColor"/><rect x="4" y="5" width="2" height="6" rx="1" fill="currentColor"/><rect x="6" y="7" width="4" height="2" fill="currentColor"/><rect x="10" y="5" width="2" height="6" rx="1" fill="currentColor"/><rect x="12" y="6" width="3" height="4" rx="1" fill="currentColor"/></svg>
+          </div>
+          <p class="quick-val">18,240</p><p class="quick-key">Total lbs</p>
+        </div>
+        <div class="quick-cell">
+          <div class="quick-icon quick-icon--lime">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          </div>
+          <p class="quick-val" style="color:var(--lime)">2</p><p class="quick-key">New PRs</p>
+        </div>
+        <div class="quick-cell">
+          <div class="quick-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </div>
+          <p class="quick-val">6.5h</p><p class="quick-key">Time logged</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-inner">
+
+    <!-- Left: big statement -->
+    <div class="about-left">
+      <p class="sec-eyebrow">About FitTrybe</p>
+      <h2 class="about-heading">THIS IS YOUR<br><span>STAT SHEET.</span><br>OWN IT.</h2>
+      <div class="about-rule"></div>
+      <p class="about-credit">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 12a5 5 0 100-10 5 5 0 000 10zM4 20c0-4 3.6-7 8-7s8 3 8 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        Built by Darrien Schleifer
+      </p>
+    </div>
+
+    <!-- Right: copy -->
+    <div class="about-right">
+      <p class="about-pull">
+        Most people go to the gym, put in the work, and leave with nothing to show for it — no record of what they lifted, no idea how far they've come, no target to chase next session.
+      </p>
+
+      <p class="about-body">
+        FitTrybe was built to fix that. Not as some massive all-in-one platform. Not loaded with features nobody asked for. Just a clean, focused stat sheet that does exactly what a serious lifter needs — log your lifts, track your bests, set real goals, and see your progress laid out in front of you.
+      </p>
+
+      <p class="about-body">
+        Because numbers don't lie. When you can see that your squat is up 40 lbs from where it started, or that you've hit the gym 148 times this year, or that you're 91% of the way to a goal you set six months ago — that's fuel. That's the thing that gets you back in the next day.
+      </p>
+
+      <div class="about-pillars">
+        <div class="about-pillar">
+          <span class="pillar-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+          </span>
+          <div>
+            <p class="pillar-title">Simple by design</p>
+            <p class="pillar-desc">No bloat. No noise. Just the numbers that matter.</p>
+          </div>
+        </div>
+        <div class="about-pillar">
+          <span class="pillar-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 17l5-5 4 4 6-8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 21h18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </span>
+          <div>
+            <p class="pillar-title">Progress is the point</p>
+            <p class="pillar-desc">Every session logged is proof you showed up.</p>
+          </div>
+        </div>
+        <div class="about-pillar">
+          <span class="pillar-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>
+          </span>
+          <div>
+            <p class="pillar-title">Goals keep you honest</p>
+            <p class="pillar-desc">Set the target. Chase it. Hit it. Set a new one.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="logo" style="font-size:1.4rem">FIT<span>TRYBE</span></a>
+  <div class="footer-links">
+    <a href="#about">About</a>
+    <a href="#">Features</a>
+    <a href="#">Contact</a>
+  </div>
+  <p class="footer-copy">© 2025 FitTrybe · Midterm Project</p>
+</footer>
+
+</body>
+</html>
